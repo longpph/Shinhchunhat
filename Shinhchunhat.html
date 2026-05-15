@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <h1>Bài tập tính diện tích hình chữ nhật</h1>
+        <button onclick="dientich()">Tính diện tích HCN</button>
+        <div id="chieurong"></div>
+        <div id="chieudai"></div>
+        <div id="dientichHCN"></div>
+
+        <script>
+            function dientich(){
+                let inputwidth = prompt('Nhập chiều rộng: ');
+                if (inputwidth === null || inputwidth.trim()===""){
+                    alert('Bạn đã hủy nhập chiều rộng HCN');
+                    return;
+                }
+                let inputheight = prompt('Nhập chiều cao: ');
+                if (inputheight === null || inputheight.trim()===""){
+                    alert('Bạn đã hủy nhập chiều dài HCN');
+                    return;
+                }
+                let width = parseInt(inputwidth);
+                let height = parseInt(inputheight);
+                if (width<=0 || height<=0 || isNaN(width) || isNaN(height)){
+                    alert('Vui lòng nhập chiều dài và chiều rộng là chữ số và lớn hơn 0 ');
+                    document.getElementById('chieurong').innerHTML='Chiều rộng HCN: ';
+                    document.getElementById('chieudai').innerHTML='Chiều dài HCN: ';
+                    document.getElementById('dientichHCN').innerHTML='Dien tich HCN: Error 404!!!!!';
+                } else{
+                    document.getElementById('chieurong').innerHTML='Chiều rộng HCN: ' + width;
+                    document.getElementById('chieudai').innerHTML='Chiều dài HCN: ' + height;
+                    let S = width * height
+                    document.getElementById('dientichHCN').innerHTML='Diện tích HCN = ' + S;
+                }}
+        </script>
+    </body>
+</html>
